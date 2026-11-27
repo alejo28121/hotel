@@ -1,0 +1,23 @@
+.login-page { min-height: 100svh; display: grid; grid-template-columns: .98fr 1.02fr; }
+.login-visual { position: relative; min-height: 100%; overflow: hidden; background: #47553f; }
+.login-visual img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: 48% 50%; }
+.login-visual::after { position: absolute; inset: 55% 0 0; content: ''; background: linear-gradient(transparent, #19231582); }
+.login-visual > span { display: inline-flex; align-items: center; gap: .45rem; position: absolute; bottom: 2.2rem; left: 8%; z-index: 1; color: white; font-size: .76rem; letter-spacing: .07em; }
+.login-side { display: flex; flex-direction: column; align-items: flex-start; padding: 2.3rem clamp(2rem, 7vw, 8rem); }
+.login-brand { align-self: flex-start; }
+.login-content { width: min(100%, 410px); margin: auto; padding-block: 3.8rem 5rem; }
+.login-content h1 { font-size: clamp(3.6rem, 5vw, 5.2rem); line-height: .98; letter-spacing: -.035em; margin: .8rem 0; }
+.login-content > p:not(.overline) { color: var(--muted); font-size: .93rem; line-height: 1.6; }
+.login-form { margin: 2rem 0 1.4rem; }
+.login-form .button { margin-top: .35rem; }
+.login-form .form-field { display: grid; gap: .4rem; }
+.password-field { position: relative; }
+.password-field input { padding-right: 2.8rem; }
+.password-field button { position: absolute; right: .3rem; top: .15rem; height: 38px; width: 38px; border: 0; background: none; display: grid; place-items: center; color: #5d6859; }
+.dashboard { background: #fff; min-height: 100svh; }
+@media (max-width: 760px) {
+  .login-page { display: block; }
+  .login-visual { display: none; }
+  .login-side { padding: 1.6rem max(6.5vw, 1.3rem); min-height: 100svh; }
+  .login-form input { font-size: 1rem; }
+}
