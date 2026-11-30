@@ -15,7 +15,8 @@ export default function Header() {
     <div className="shell header-inner">
       <a href="#inicio" aria-label="Casa Bruma, inicio" onClick={close}><Brand /></a>
       <nav className="desktop-nav" aria-label="Navegación principal">
-        <a href="#habitaciones">Habitaciones</a><a href="#hotel">El hotel</a>
+        <a href="#habitaciones">Habitaciones</a>
+        <a href="#hotel">El hotel</a>
       </nav>
       <div className="header-actions">
         <Link to="/login" className="staff-link">Acceso personal <ArrowUpRight size={14} /></Link>
