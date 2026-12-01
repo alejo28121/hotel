@@ -24,7 +24,3 @@ El huésped utiliza el sitio público. El administrador entra a Recepción con u
 4. Con el precio de la habitación y el número de noches, el servidor calcula el total según el plan, guarda la reserva y devuelve la referencia.
 
 Si la habitación se agota entre la consulta del catálogo y el envío, la API responde con un conflicto y el huésped puede elegir otras fechas. Si se reintenta una solicitud ya guardada con la misma clave y los mismos datos, se recupera su referencia.
-
-## Lectura del diagrama
-
-Cotizar y reservar incluyen el cálculo del total. Reservar también incluye comprobar la disponibilidad. Descargar la cotización extiende la cotización cuando está habilitado ese modo de operación. Buscar o filtrar extiende la consulta de reservas cuando el administrador desea acotar los resultados. Una sesión administrativa válida es precondición para consultar reservas e indicadores.
