@@ -1,6 +1,8 @@
 package dev.alejandrogv.hotel.Config;
 
 import jakarta.servlet.DispatcherType;
+import org.springframework.security.authorization.AuthorizationDecision;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.Customizer;
@@ -27,6 +29,10 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/v1/auth/login").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/room-types", "/api/v1/room-types/*").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/dashboard").authenticated()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/dashboard/reservations")
+                        .access((authentication, context) -> new AuthorizationDecision(
+                                authentication.get() instanceof JwtAuthenticationToken token
+                                && "ADMIN".equals(token.getToken().getClaimAsString("role"))))
                         .anyRequest().denyAll())
                 .oauth2ResourceServer(resourceServer ->
                         resourceServer.jwt(Customizer.withDefaults()));

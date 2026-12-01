@@ -4,6 +4,8 @@ import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 import dev.alejandrogv.hotel.Reservations.Models.CreateReservationRequest;
 
+import dev.alejandrogv.hotel.Reservations.Models.ReservationSummary;
+import java.util.List;
 import java.time.LocalDate;
 import java.util.Optional;
 import java.util.UUID;
@@ -167,4 +169,19 @@ public class ReservationRepository {
                 ))
                 .optional();
         }
+
+    public List<ReservationSummary> findAllForDashboard() {
+        String sql = """
+                SELECT r.id, r.guest_name, room.room_number, r.arrival,
+                       r.departure, r.total_cop, r.status
+                FROM hotel_inventory.reservations r
+                JOIN hotel_inventory.rooms room ON room.id = r.room_id
+                ORDER BY r.created_at DESC, r.id DESC
+                """;
+        return jdbc.sql(sql).query((row, index) -> new ReservationSummary(
+                row.getObject("id", UUID.class), row.getString("guest_name"),
+                row.getString("room_number"), row.getObject("arrival", LocalDate.class),
+                row.getObject("departure", LocalDate.class), row.getLong("total_cop"),
+                row.getString("status"))).list();
+    }
 }

@@ -1,0 +1,36 @@
+.desk { min-height:100svh; background:var(--paper); color:var(--ink) }
+.desk-header { border-bottom:1px solid var(--line) }
+.desk-header .shell,.desk-heading,.desk-tools,.desk-pages { display:flex;align-items:center;justify-content:space-between;gap:1rem }
+.desk-header .shell { min-height:76px }
+.desk-header a,.desk-search { display:inline-flex;align-items:center;gap:.5rem }
+.desk-main { padding-block:clamp(2rem,4vw,4rem) }
+.desk-heading { margin-bottom:2rem }
+.desk-heading h1 { font-size:clamp(3rem,6vw,5rem);letter-spacing:-.04em;line-height:1.1 }
+.desk-summary { display:grid; grid-template-columns:1fr 1fr;gap:1.3rem }
+.desk-summary dl,.desk-chart,.desk-bookings { border-radius:16px;padding:clamp(1.1rem,2.3vw,2rem);border:1px solid var(--line) }
+.desk-summary dl { background:#304334;color:#fffdf1;margin:0;display:grid;align-content:center }
+.desk-summary dl div { display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:.9rem 0 }
+.desk-summary dl div+div { border-top:1px solid #ffffff30 }
+.desk-summary dt { font-size:.85rem }
+.desk-summary dd { margin:0;font-family:var(--serif);font-size:clamp(1.5rem,2.6vw,2.4rem);text-align:right }
+.desk h2 { font-size:2.25rem;letter-spacing:-.025em }
+.desk-chart,.desk-bookings { background:#fffefa }
+.desk-chart p,.desk-bookings p { color:var(--muted);font-size:.87rem }
+.desk-chart ul { list-style:none;padding:0;margin:.85rem 0 0;display:flex;gap:.8rem;justify-content:space-between }
+.desk-chart li { flex:1;display:grid;text-align:center;gap:.25rem;font-size:.8rem }
+.desk-track {height:56px;display:flex;align-items:end;border-bottom:1px solid #a3ad99}
+.desk-track i {width:100%;background:#798c68;border-radius:4px 4px 0 0}
+.desk-bookings {margin-top:1.4rem}
+.desk-tools {flex-wrap:wrap;justify-content:flex-start;margin-bottom:1.25rem}
+.desk-tools h2 {margin-right:auto}
+.desk-search,.desk-tools select,.desk-pages button {border-radius:6px;border:1px solid var(--line);padding:.65rem;background:var(--paper);font-size:.82rem}
+.desk-search input {border:0;background:transparent;min-width:195px;font:inherit}
+.desk-scroll {overflow-x:auto}
+.desk table {width:100%;border-collapse:collapse;font-size:.85rem;text-align:left}
+.desk th,.desk td {padding:.85rem .6rem;border-bottom:1px solid var(--line);white-space:nowrap}
+.desk th {color:var(--muted);font-size:.74rem}
+.desk td small {display:block;color:var(--muted);font-size:.68rem;margin-top:.25rem}
+.desk-status {display:inline-block;background:#e6eddf;color:#375231;padding:.32rem .65rem;border-radius:15px}
+.desk-status.cancelled {background:#f3e5df;color:#844f3e}
+.desk-pages {justify-content:flex-end;margin-top:1rem;font-size:.8rem}
+@media(max-width:760px){.desk-summary{grid-template-columns:1fr}.desk-search{max-width:100%}.desk-tools h2{width:100%}.desk-bookings{min-width:0}.desk-header .shell{min-height:65px}}
