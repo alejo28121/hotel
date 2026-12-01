@@ -47,6 +47,16 @@ export function buildQuote(room, stay, today = localDay()) {
   return { ...stay, roomName: room.name, roomId: room.id, nightlyRate: room.nightlyRate, nights, total: nights * room.nightlyRate }
 }
 
+export function calculateStayTotal(nightlyRate, nights, ratePlan) {
+  const subtotal = nightlyRate * nights;
+
+  if (ratePlan === "NON_REFUNDABLE") {
+    return Math.floor((subtotal * 9 + 5) / 10);
+  }
+
+  return subtotal;
+}
+
 export function downloadQuote(quote) {
   const lines = [
     'Casa Bruma · Cotización de estancia', '', quote.roomName,
