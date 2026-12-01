@@ -1,8 +1,4 @@
-# Diagrama de clases de Casa Bruma
-
-Backend Java de `alejo28121/hotel`, revisión `362b0c8`. Las vistas comparten nombres de clase para seguir el flujo entre módulos. Los 23 archivos Java de producción declaran 31 tipos, incluidos ocho records anidados. El último diagrama recoge las tres clases de prueba.
-
-`+` público · `−` privado · `#` protegido · `~` acceso de paquete. Una flecha continua indica una referencia conservada como atributo y una discontinua indica uso. El triángulo apunta al padre o a la interfaz. En los records se muestran los componentes; cada uno tiene un accesor público con el mismo nombre. Se omiten miembros generados por Java. `StringMap` abrevia `Map<String, String>` y `SummaryList` abrevia `List<ReservationSummary>`.
+# Diagrama de clases UML de Casa Bruma
 
 ## Autenticación
 
@@ -291,32 +287,3 @@ BackendApplication ..> SpringApplication : run
 JwtConfig ..> JwtDecoder : configura
 SecurityConfig ..> SecurityFilterChain : configura
 ```
-
-## Pruebas
-
-```mermaid
-classDiagram
-direction TB
-class BackendApplicationTests {
-  -AuthRepository authRepository
-  ~consultaLaTablaDeUsuarios() void
-}
-class RoomTypeRepositoryTest {
-  -RoomTypeRepository roomTypeRepository
-  ~findsPublishedGardenRoomWithItsCoverPhoto() void
-}
-class PricingPolicyTest {
-  ~flexibleRateChargesFullPrice() void
-  ~nonRefundableRateAppliesTenPercentDiscount() void
-  ~nonRefundableRateRoundsHalfAPesoUp() void
-  ~rejectsNonPositivePriceOrNights() void
-}
-BackendApplicationTests --> AuthRepository
-RoomTypeRepositoryTest --> RoomTypeRepository
-RoomTypeRepositoryTest ..> RoomTypeSummary
-PricingPolicyTest ..> PricingPolicy
-PricingPolicyTest ..> FlexibleRate
-PricingPolicyTest ..> NonRefundableRate
-```
-
-Los tipos anidados son `AuthController.LoginRequest`, `AuthRepository.UserLogin`, `TokenService.Tokens`, `RoomTypeDetail.Photo`, `ReservationController.ReservationResponse`, `ReservationRepository.AvailableRoom`, `ReservationRepository.ExistingReservation` y `DashboardController.DashboardResponse`.
